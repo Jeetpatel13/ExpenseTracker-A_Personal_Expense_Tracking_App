@@ -25,7 +25,7 @@ namespace ExpenseTracker
         }
 
         public static readonly string[] Categories =
-    { "Food", "Groceries", "Transportation", "Shopping", "Entertainment", "Bills", "Health", "Other" };
+              { "Food", "Groceries", "Transportation", "Shopping", "Entertainment", "Bills", "Health", "Other" };
 
 
         public List<Expense> GetByCategory(string category)
