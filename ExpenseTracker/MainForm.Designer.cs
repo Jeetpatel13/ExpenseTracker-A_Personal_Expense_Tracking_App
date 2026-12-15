@@ -28,18 +28,32 @@
         /// </summary>
         private void InitializeComponent()
         {
+            btnTestAddExpense = new Button();
             SuspendLayout();
+            // 
+            // btnTestAddExpense
+            // 
+            btnTestAddExpense.Location = new Point(214, 105);
+            btnTestAddExpense.Name = "btnTestAddExpense";
+            btnTestAddExpense.Size = new Size(94, 29);
+            btnTestAddExpense.TabIndex = 0;
+            btnTestAddExpense.Text = "button1";
+            btnTestAddExpense.UseVisualStyleBackColor = true;
             // 
             // MainForm
             // 
-            AutoScaleDimensions = new SizeF(13F, 32F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(492, 281);
+            Controls.Add(btnTestAddExpense);
+            Margin = new Padding(2, 2, 2, 2);
             Name = "MainForm";
             Text = "MainForm";
             ResumeLayout(false);
         }
 
         #endregion
+
+        private Button btnTestAddExpense;
     }
 }
