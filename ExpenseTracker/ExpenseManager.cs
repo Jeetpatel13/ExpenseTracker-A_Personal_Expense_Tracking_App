@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Text.Json;
 
 
 namespace ExpenseTracker
@@ -46,7 +47,7 @@ namespace ExpenseTracker
             return result;
         }
 
-        
+
         private int GetNextId()
         {
             int highest = 0;
@@ -62,12 +63,12 @@ namespace ExpenseTracker
 
         public void Add(Expense e)
         {
-            e.Id = GetNextId();   
+            e.Id = GetNextId();
             expenses.Add(e);
             SaveToFile();
         }
 
-     
+
         public void Update(Expense edited)
         {
             foreach (Expense e in expenses)
@@ -79,6 +80,7 @@ namespace ExpenseTracker
                     e.Description = edited.Description;
                     e.Amount = edited.Amount;
                     e.ReceiptFile = edited.ReceiptFile;
+                    e.ExtractedText = edited.ExtractedText;
                     break;
                 }
             }
@@ -88,7 +90,7 @@ namespace ExpenseTracker
 
         public void Remove(Expense e)
         {
-            
+
             if (e.ReceiptFile != "")
             {
                 string path = GetReceiptPath(e.ReceiptFile);
@@ -125,7 +127,7 @@ namespace ExpenseTracker
             return total;
         }
 
-        
+
         public string CopyReceipt(string sourcePath)
         {
             Directory.CreateDirectory(receiptsFolder);
@@ -145,39 +147,35 @@ namespace ExpenseTracker
 
             if (!File.Exists(filePath))
             {
-                return;   
+                return;
             }
 
-            foreach (string line in File.ReadAllLines(filePath))
+            string json = File.ReadAllText(filePath);
+
+            if (string.IsNullOrWhiteSpace(json))
             {
-                string[] parts = line.Split(',');
+                return;
+            }
 
-                
-                if (parts.Length != 6)
-                {
-                    continue;
-                }
+            List<Expense> loadedExpenses =
+                JsonSerializer.Deserialize<List<Expense>>(json);
 
-                Expense e = new Expense();
-                e.Id = int.Parse(parts[0]);
-                e.Date = DateTime.Parse(parts[1]);
-                e.Category = parts[2];
-                e.Description = parts[3];
-                e.Amount = decimal.Parse(parts[4], CultureInfo.InvariantCulture);
-                e.ReceiptFile = parts[5];
-
-                expenses.Add(e);
+            if (loadedExpenses != null)
+            {
+                expenses.AddRange(loadedExpenses);
             }
         }
 
         public void SaveToFile()
         {
-            List<string> lines = new List<string>();
-            foreach (Expense e in expenses)
             {
-                lines.Add(e.ToFileLine());
+                string json = JsonSerializer.Serialize(
+                    expenses,
+                    new JsonSerializerOptions { WriteIndented = true }
+                );
+
+                File.WriteAllText(filePath, json);
             }
-            File.WriteAllLines(filePath, lines);
         }
     }
 }

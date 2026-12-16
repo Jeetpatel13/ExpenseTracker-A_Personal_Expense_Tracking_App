@@ -15,6 +15,8 @@ namespace ExpenseTracker
 
         public int Id { get; set; }
 
+        public string ExtractedText { get; set; } = "";
+
         public string ToFileLine()
         {
             return Id + "," + Date.ToString("yyyy-MM-dd") + "," + Category + "," + Description + ","

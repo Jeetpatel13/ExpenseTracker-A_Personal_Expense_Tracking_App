@@ -37,7 +37,7 @@ namespace ExpenseTracker
         private void SetupForm()
         {
 
-            btnSaveScannedExpense.Click += btnSaveScannedExpense_Click;
+            //btnSaveScannedExpense.Click += btnSaveScannedExpense_Click;
             // Add expense categories
             cmbCategory.Items.AddRange(ExpenseManager.Categories);
 
@@ -253,40 +253,46 @@ namespace ExpenseTracker
 
         private void btnSaveScannedExpense_Click(object sender, EventArgs e)
         {
-            if (string.IsNullOrEmpty(scanReceiptPath))
             {
-                MessageBox.Show("Please upload a receipt first.");
-                return;
-            }
-
-            if (string.IsNullOrWhiteSpace(txtExtractedText.Text))
-            {
-                MessageBox.Show("Please detect receipt text first.");
-                return;
-            }
-
-            try
-            {
-                Expense expense = new Expense
+                if (string.IsNullOrEmpty(scanReceiptPath))
                 {
-                    Date = DateTime.Today,
-                    Category = "Other",
-                    Description = txtExtractedText.Text.Trim()
-                        .Replace(",", " "),
-                    Amount = 0,
-                    ReceiptFile = Path.GetFileName(scanReceiptPath)
-                };
+                    MessageBox.Show("Please upload a receipt first.");
+                    return;
+                }
 
-                expenseManager.Add(expense);
+                if (string.IsNullOrWhiteSpace(txtExtractedText.Text))
+                {
+                    MessageBox.Show("Please detect receipt text first.");
+                    return;
+                }
 
-                MessageBox.Show("Scanned receipt saved successfully!");
+                // Prevent multiple clicks while saving
+                btnSaveScannedExpense.Enabled = false;
 
-                DialogResult = DialogResult.OK;
-                Close();
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Unable to save receipt: " + ex.Message);
+                try
+                {
+                    Expense expense = new Expense
+                    {
+                        Date = DateTime.Today,
+                        Category = "Other",
+                        Description = "Scanned receipt",
+                        Amount = 0,
+                        ReceiptFile = Path.GetFileName(scanReceiptPath),
+                        ExtractedText = txtExtractedText.Text.Trim()
+                    };
+
+                    expenseManager.Add(expense);
+
+                    MessageBox.Show("Scanned receipt saved successfully!");
+
+                    DialogResult = DialogResult.OK;
+                    Close();
+                }
+                catch (Exception ex)
+                {
+                    btnSaveScannedExpense.Enabled = true;
+                    MessageBox.Show("Unable to save receipt: " + ex.Message);
+                }
             }
         }
     }
