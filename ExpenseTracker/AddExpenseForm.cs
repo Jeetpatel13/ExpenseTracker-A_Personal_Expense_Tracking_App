@@ -1,5 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
+﻿
+using System;
 using System.Drawing;
 using System.Globalization;
 using System.IO;
@@ -24,7 +24,6 @@ namespace ExpenseTracker
             expenseManager.LoadFromFile();
 
             SetupForm();
-
         }
 
         public AddExpenseForm(ExpenseManager manager)
@@ -38,16 +37,8 @@ namespace ExpenseTracker
 
         private void SetupForm()
         {
-
-            //btnSaveScannedExpense.Click += btnSaveScannedExpense_Click;
-            // Add expense categories
             cmbCategory.Items.AddRange(ExpenseManager.Categories);
 
-            cmbCategory.SelectedIndex = -1;
-
-
-
-            // Connect button events
             btnBrowse.Click += btnBrowse_Click;
             btnSave.Click += btnSave_Click;
             btnCancel.Click += btnCancel_Click;
@@ -58,18 +49,14 @@ namespace ExpenseTracker
 
             lblReceiptPath.Text = "No receipt selected";
             lblScanStatus.Text = "No receipt uploaded";
-
-
         }
 
-
-        // MANUAL ENTRY: Upload receipt
+ 
         private void btnBrowse_Click(object sender, EventArgs e)
         {
             using (OpenFileDialog dialog = new OpenFileDialog())
             {
-                dialog.Filter =
-                    "Image Files|*.jpg;*.jpeg;*.png;*.bmp";
+                dialog.Filter = "Image Files|*.jpg;*.jpeg;*.png;*.bmp";
 
                 dialog.Title = "Select Expense Receipt";
 
@@ -81,7 +68,6 @@ namespace ExpenseTracker
             }
         }
 
-        // MANUAL ENTRY: Save expense
         private void btnSave_Click(object sender, EventArgs e)
         {
             if (cmbCategory.SelectedIndex == -1)
@@ -96,20 +82,17 @@ namespace ExpenseTracker
                 return;
             }
 
-            if (!decimal.TryParse(
-                txtAmount.Text,
-                NumberStyles.Number,
-                CultureInfo.CurrentCulture,
-                out decimal amount) || amount <= 0)
+            if (!decimal.TryParse(txtAmount.Text, out decimal amount) || amount <= 0)
             {
                 MessageBox.Show("Please enter a valid amount.");
                 return;
             }
 
             string savedReceipt = "";
-
             try
             {
+                
+
                 if (!string.IsNullOrEmpty(receiptPath))
                 {
                     savedReceipt = expenseManager.CopyReceipt(receiptPath);
@@ -118,7 +101,7 @@ namespace ExpenseTracker
                 Expense expense = new Expense
                 {
                     Date = dtpDate.Value.Date,
-                    Category = cmbCategory.SelectedItem.ToString(),
+                    Category = cmbCategory.Text,
                     Description = txtDescription.Text.Trim(),
                     Amount = amount,
                     ReceiptFile = savedReceipt
@@ -126,22 +109,14 @@ namespace ExpenseTracker
 
                 expenseManager.Add(expense);
 
-                MessageBox.Show(
-                    "Expense added successfully!",
-                    "Success",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Information);
+                MessageBox.Show("Expense added successfully!");
 
                 DialogResult = DialogResult.OK;
                 Close();
             }
             catch (Exception ex)
             {
-                MessageBox.Show(
-                    "Unable to save expense: " + ex.Message,
-                    "Save Error",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
+                MessageBox.Show("Unable to save expense: " + ex.Message);
             }
         }
 
@@ -156,8 +131,7 @@ namespace ExpenseTracker
         {
             using (OpenFileDialog dialog = new OpenFileDialog())
             {
-                dialog.Filter =
-                    "Image Files|*.jpg;*.jpeg;*.png;*.bmp";
+                dialog.Filter = "Image Files|*.jpg;*.jpeg;*.png;*.bmp";
 
                 dialog.Title = "Upload Receipt for Scanning";
 
@@ -165,13 +139,10 @@ namespace ExpenseTracker
                 {
                     try
                     {
-                        // Save receipt inside the Receipts folder
                         string savedReceipt = expenseManager.CopyReceipt(dialog.FileName);
 
-                        // Get the saved receipt location
                         scanReceiptPath = expenseManager.GetReceiptPath(savedReceipt);
 
-                        // Display receipt image
                         using (Image image = Image.FromFile(scanReceiptPath))
                         {
                             picReceipt.Image?.Dispose();
@@ -179,29 +150,22 @@ namespace ExpenseTracker
                         }
 
                         txtExtractedText.Clear();
+                        txtAmount.Clear();
 
-                        lblScanStatus.Text =
-                            "Receipt uploaded and saved successfully.";
+                        lblScanStatus.Text = "Receipt uploaded successfully.";
                     }
                     catch (Exception ex)
                     {
-                        MessageBox.Show(
-                            "Unable to upload receipt: " + ex.Message,
-                            "Upload Error",
-                            MessageBoxButtons.OK,
-                            MessageBoxIcon.Error);
+                        MessageBox.Show("Unable to upload receipt: " + ex.Message);
                     }
                 }
             }
         }
 
-        // OCR: Detect text using IronOCR
-
-
+        // OCR: Extract receipt text
         private void btnExtractText_Click(object sender, EventArgs e)
         {
-            if (string.IsNullOrEmpty(scanReceiptPath) ||
-                !File.Exists(scanReceiptPath))
+            if (string.IsNullOrEmpty(scanReceiptPath))
             {
                 MessageBox.Show("Please upload a receipt first.");
                 return;
@@ -213,33 +177,31 @@ namespace ExpenseTracker
 
             try
             {
-                lblScanStatus.Text = "Detecting text...";
                 btnExtractText.Enabled = false;
+                lblScanStatus.Text = "Detecting text...";
 
                 IronTesseract ocr = new IronTesseract();
 
-                // Scan the complete receipt
+                
                 OcrResult fullResult = ocr.Read(scanReceiptPath);
-                string fullText = fullResult.Text;
 
-                // Crop only the TOTAL area
+              
                 using (Bitmap original = new Bitmap(scanReceiptPath))
                 {
                     int x = (int)(original.Width * 0.25);
                     int y = (int)(original.Height * 0.58);
-                    int width = (int)(original.Width * 0.50);
-                    int height = (int)(original.Height * 0.12);
+                    int width = (int)(original.Width * 0.70);
+                    int height = (int)(original.Height * 0.10);
 
-                    Rectangle cropArea = new Rectangle(
-                        x, y, width, height);
+                    Rectangle area = new Rectangle(x, y, width, height);
 
                     using (Bitmap cropped = original.Clone(
-                        cropArea,
+                        area,
                         System.Drawing.Imaging.PixelFormat.Format24bppRgb))
                     {
                         using (Bitmap enlarged = new Bitmap(
-                            cropped.Width * 8,
-                            cropped.Height * 8))
+                            cropped.Width * 6,
+                            cropped.Height * 6))
                         {
                             using (Graphics graphics = Graphics.FromImage(enlarged))
                             {
@@ -247,10 +209,8 @@ namespace ExpenseTracker
                                     System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic;
 
                                 graphics.DrawImage(
-                                    cropped,
-                                    0, 0,
-                                    enlarged.Width,
-                                    enlarged.Height);
+                                    cropped, 0, 0,
+                                    enlarged.Width, enlarged.Height);
                             }
 
                             enlarged.Save(
@@ -260,28 +220,16 @@ namespace ExpenseTracker
                     }
                 }
 
-                // Scan the enlarged TOTAL area
-                OcrResult totalResult = ocr.Read(tempPath);
-                string totalText = totalResult.Text;
+                // Scan bottom section
+                OcrResult bottomResult = ocr.Read(tempPath);
 
-                // Display both OCR results
-                string combinedText =
-                    fullText +
-                    Environment.NewLine +
-                    "--- TOTAL AREA OCR ---" +
-                    Environment.NewLine +
-                    totalText;
+                string fullText = fullResult.Text;
+                string bottomText = bottomResult.Text;
 
-                txtExtractedText.Text = CleanOcrText(combinedText);
+                txtExtractedText.Text =
+                    CleanOcrText(fullText + Environment.NewLine + bottomText);
 
-                // Extract amount from the isolated total area first
-                decimal parsedAmount = ExtractAmount(totalText);
-
-                if (parsedAmount <= 0)
-                {
-                    parsedAmount = ExtractAmount(fullText);
-                }
-
+             
                 string merchant = ExtractMerchant(fullText);
 
                 if (!string.IsNullOrWhiteSpace(merchant))
@@ -289,9 +237,17 @@ namespace ExpenseTracker
                     txtDescription.Text = merchant;
                 }
 
-                if (parsedAmount > 0)
+           
+                decimal amount = ExtractAmount(bottomText);
+
+                if (amount == 0)
                 {
-                    txtAmount.Text = parsedAmount.ToString(
+                    amount = ExtractAmount(fullText);
+                }
+
+                if (amount > 0)
+                {
+                    txtAmount.Text = amount.ToString(
                         "0.00",
                         CultureInfo.CurrentCulture);
 
@@ -302,8 +258,7 @@ namespace ExpenseTracker
                     lblScanStatus.Text = "Total not detected.";
 
                     MessageBox.Show(
-                        "Total area OCR detected:\n\n" + totalText,
-                        "Total Detection Test");
+                        "Could not detect the total. Please enter it manually.");
                 }
             }
             catch (Exception ex)
@@ -322,8 +277,6 @@ namespace ExpenseTracker
             }
         }
 
-
-
         // OCR: Clear receipt
         private void btnClearScan_Click(object sender, EventArgs e)
         {
@@ -333,16 +286,27 @@ namespace ExpenseTracker
             picReceipt.Image = null;
 
             txtExtractedText.Clear();
+            txtAmount.Clear();
 
             lblScanStatus.Text = "No receipt uploaded";
         }
 
-
+        // SAVE SCANNED EXPENSE
         private void btnSaveScannedExpense_Click(object sender, EventArgs e)
         {
             if (string.IsNullOrEmpty(scanReceiptPath))
             {
                 MessageBox.Show("Please upload a receipt first.");
+                return;
+            }
+
+            if (!decimal.TryParse(
+                txtAmount.Text,
+                NumberStyles.Number,
+                CultureInfo.CurrentCulture,
+                out decimal amount) || amount <= 0)
+            {
+                MessageBox.Show("Please enter a valid receipt total.");
                 return;
             }
 
@@ -354,43 +318,18 @@ namespace ExpenseTracker
 
             try
             {
-                string cleanedText = CleanOcrText(txtExtractedText.Text);
-                string merchant = ExtractMerchant(cleanedText);
-                decimal parsedAmount = ExtractAmount(cleanedText);
-
-                string description = !string.IsNullOrWhiteSpace(txtDescription.Text)
-                    ? txtDescription.Text.Trim()
-                    : (!string.IsNullOrWhiteSpace(merchant) ? merchant : "Scanned receipt");
-
-                decimal amountToSave = parsedAmount;
-
-                if (amountToSave <= 0)
-                {
-                    MessageBox.Show(
-                        "Receipt total was not detected. Please enter the amount manually.");
-                    return;
-                }
-                if (decimal.TryParse(
-                    txtAmount.Text,
-                    NumberStyles.Number,
-                    CultureInfo.CurrentCulture,
-                    out decimal manualAmount) && manualAmount > 0)
-                {
-                    amountToSave = manualAmount;
-                }
-
-                string category = cmbCategory.SelectedIndex != -1
-                    ? cmbCategory.SelectedItem.ToString()
-                    : "Other";
-
                 Expense expense = new Expense
                 {
                     Date = dtpDate.Value.Date,
-                    Category = category,
-                    Description = description,
-                    Amount = amountToSave,
+                    Category = cmbCategory.SelectedIndex != -1
+                        ? cmbCategory.Text
+                        : "Other",
+                    Description = !string.IsNullOrWhiteSpace(txtDescription.Text)
+                        ? txtDescription.Text.Trim()
+                        : "Scanned receipt",
+                    Amount = amount,
                     ReceiptFile = Path.GetFileName(scanReceiptPath),
-                    ExtractedText = ExtractSummaryItems(cleanedText)
+                    ExtractedText = txtExtractedText.Text
                 };
 
                 expenseManager.Add(expense);
@@ -406,73 +345,62 @@ namespace ExpenseTracker
             }
         }
 
-        private string CleanOcrText(string rawText)
+        // Remove unnecessary OCR text
+        private string CleanOcrText(string text)
         {
-            if (string.IsNullOrWhiteSpace(rawText))
+            if (string.IsNullOrWhiteSpace(text))
             {
                 return "";
             }
 
-            string[] lines = rawText
-                .Split(new[] { "\r\n", "\n" }, StringSplitOptions.None)
-                .Where(line =>
-                    !line.Contains("Unlock full functionality") &&
-                    !line.Contains("ironsoftware.com/csharp/ocr"))
-                .ToArray();
-
-            return string.Join(Environment.NewLine, lines).Trim();
+            return string.Join(
+                Environment.NewLine,
+                text.Split('\n')
+                    .Where(line =>
+                        !line.Contains("Unlock full functionality") &&
+                        !line.Contains("ironsoftware.com/csharp/ocr"))
+            ).Trim();
         }
 
+        // Detect merchant
         private string ExtractMerchant(string text)
         {
-            string[] lines = text.Split(new[] { "\r\n", "\n" }, StringSplitOptions.RemoveEmptyEntries);
-
-            foreach (string rawLine in lines)
+            foreach (string line in text.Split('\n'))
             {
-                string line = rawLine.Trim();
-                int letterCount = line.Count(char.IsLetter);
+                string value = line.Trim();
 
-                if (letterCount >= 3 && !line.ToLowerInvariant().StartsWith("store "))
+                if (value.Equals("STAPLES", StringComparison.OrdinalIgnoreCase) ||
+                    value.Equals("WALMART", StringComparison.OrdinalIgnoreCase))
                 {
-                    return line.Length > 40 ? line.Substring(0, 40).Trim() : line;
+                    return value;
                 }
             }
 
-            return "";
+            return "Scanned receipt";
         }
 
-
+        // Detect receipt total
         private decimal ExtractAmount(string text)
         {
-            if (string.IsNullOrWhiteSpace(text))
-            {
-                return 0m;
-            }
-
-            string[] lines = text.Split(
-                new[] { "\r\n", "\n" },
-                StringSplitOptions.RemoveEmptyEntries);
+            string[] lines = text.Split('\n');
 
             for (int i = lines.Length - 1; i >= 0; i--)
             {
                 string line = lines[i].Trim();
-                string lower = line.ToLowerInvariant();
 
-                if (lower.Contains("subtotal"))
+                if (line.ToLower().Contains("subtotal"))
                 {
                     continue;
                 }
 
-                if (Regex.IsMatch(
-                    lower,
-                    @"\b(grand\s+total|amount\s+due|balance\s+due|total)\b"))
+                if (Regex.IsMatch(line, @"\b(total|grand\s+total|amount\s+due)\b",
+                    RegexOptions.IgnoreCase))
                 {
-                    // Check this line and the next two lines
                     for (int j = i; j <= Math.Min(i + 2, lines.Length - 1); j++)
                     {
                         Match match = Regex.Match(
                             lines[j],
-                            @"(?<!\d)\$?\s*(\d+(?:,\d{3})*\.\d{2})(?!\d)");
+                            @"\$?\s*(\d+(?:,\d{3})*\.\d{2})");
 
                         if (match.Success)
                         {
@@ -491,46 +419,7 @@ namespace ExpenseTracker
                 }
             }
 
-            return 0m;
-        }
-
-
-        private string ExtractSummaryItems(string text)
-        {
-            string[] lines = text.Split(new[] { "\r\n", "\n" }, StringSplitOptions.RemoveEmptyEntries);
-            List<string> items = new List<string>();
-
-            foreach (string rawLine in lines)
-            {
-                string line = Regex.Replace(rawLine.Trim(), @"\s+", " ");
-                if (string.IsNullOrWhiteSpace(line) || !line.Any(char.IsLetterOrDigit))
-                {
-                    continue;
-                }
-
-                Match priceMatch = Regex.Match(line, @"(\d+\.\d{2})\s*,?$");
-                if (priceMatch.Success)
-                {
-                    string price = priceMatch.Groups[1].Value;
-                    string itemName = line.Substring(0, priceMatch.Index).Trim();
-                    itemName = Regex.Replace(itemName, @"\(\d+\)\s*\d+\.\d{2}$", "").Trim();
-
-                    if (!string.IsNullOrWhiteSpace(itemName))
-                    {
-                        items.Add($"{itemName} (${price})");
-                    }
-                    else
-                    {
-                        items.Add($"${price}");
-                    }
-                }
-                else
-                {
-                    items.Add(line);
-                }
-            }
-
-            return items.Count > 0 ? string.Join(" | ", items) : "No text detected";
+            return 0;
         }
     }
 }
