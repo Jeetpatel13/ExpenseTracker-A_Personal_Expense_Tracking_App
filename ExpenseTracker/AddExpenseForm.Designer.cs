@@ -30,6 +30,7 @@
         {
             tabExpense = new TabControl();
             tabManual = new TabPage();
+            lblManualHeading = new Label();
             btnCancel = new Button();
             btnSave = new Button();
             lblReceiptPath = new Label();
@@ -44,16 +45,18 @@
             dtpDate = new DateTimePicker();
             lblDate = new Label();
             tabScan = new TabPage();
-            lblScanInstructions = new Label();
-            lblUploadTitle = new Label();
-            btnUploadReceipt = new Button();
-            lblPreviewTitle = new Label();
-            picReceipt = new PictureBox();
-            lblExtractedTitle = new Label();
-            txtExtractedText = new TextBox();
-            btnExtractText = new Button();
-            btnClearScan = new Button();
+            btnSaveScannedExpense = new Button();
+            lblScanHeading = new Label();
             lblScanStatus = new Label();
+            btnClearScan = new Button();
+            btnExtractText = new Button();
+            txtExtractedText = new TextBox();
+            lblExtractedTitle = new Label();
+            picReceipt = new PictureBox();
+            lblPreviewTitle = new Label();
+            btnUploadReceipt = new Button();
+            lblUploadTitle = new Label();
+            lblScanInstructions = new Label();
             tabExpense.SuspendLayout();
             tabManual.SuspendLayout();
             tabScan.SuspendLayout();
@@ -72,6 +75,7 @@
             // 
             // tabManual
             // 
+            tabManual.Controls.Add(lblManualHeading);
             tabManual.Controls.Add(btnCancel);
             tabManual.Controls.Add(btnSave);
             tabManual.Controls.Add(lblReceiptPath);
@@ -93,9 +97,19 @@
             tabManual.Text = "Manual Entry";
             tabManual.UseVisualStyleBackColor = true;
             // 
+            // lblManualHeading
+            // 
+            lblManualHeading.AutoSize = true;
+            lblManualHeading.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblManualHeading.Location = new Point(23, 15);
+            lblManualHeading.Name = "lblManualHeading";
+            lblManualHeading.Size = new Size(207, 38);
+            lblManualHeading.TabIndex = 26;
+            lblManualHeading.Text = "Manual receipt";
+            // 
             // btnCancel
             // 
-            btnCancel.Location = new Point(675, 352);
+            btnCancel.Location = new Point(675, 372);
             btnCancel.Name = "btnCancel";
             btnCancel.Size = new Size(94, 29);
             btnCancel.TabIndex = 25;
@@ -104,7 +118,7 @@
             // 
             // btnSave
             // 
-            btnSave.Location = new Point(564, 352);
+            btnSave.Location = new Point(564, 372);
             btnSave.Name = "btnSave";
             btnSave.Size = new Size(94, 29);
             btnSave.TabIndex = 24;
@@ -114,7 +128,7 @@
             // lblReceiptPath
             // 
             lblReceiptPath.AutoSize = true;
-            lblReceiptPath.Location = new Point(151, 334);
+            lblReceiptPath.Location = new Point(180, 354);
             lblReceiptPath.Name = "lblReceiptPath";
             lblReceiptPath.Size = new Size(138, 20);
             lblReceiptPath.TabIndex = 23;
@@ -122,7 +136,7 @@
             // 
             // btnBrowse
             // 
-            btnBrowse.Location = new Point(34, 330);
+            btnBrowse.Location = new Point(63, 350);
             btnBrowse.Name = "btnBrowse";
             btnBrowse.Size = new Size(94, 29);
             btnBrowse.TabIndex = 22;
@@ -132,7 +146,7 @@
             // lblReceipt
             // 
             lblReceipt.AutoSize = true;
-            lblReceipt.Location = new Point(23, 291);
+            lblReceipt.Location = new Point(52, 311);
             lblReceipt.Name = "lblReceipt";
             lblReceipt.Size = new Size(178, 20);
             lblReceipt.TabIndex = 21;
@@ -140,7 +154,7 @@
             // 
             // txtAmount
             // 
-            txtAmount.Location = new Point(23, 240);
+            txtAmount.Location = new Point(52, 260);
             txtAmount.Name = "txtAmount";
             txtAmount.Size = new Size(125, 27);
             txtAmount.TabIndex = 20;
@@ -148,7 +162,7 @@
             // lblAmount
             // 
             lblAmount.AutoSize = true;
-            lblAmount.Location = new Point(23, 206);
+            lblAmount.Location = new Point(52, 228);
             lblAmount.Name = "lblAmount";
             lblAmount.Size = new Size(62, 20);
             lblAmount.TabIndex = 19;
@@ -156,7 +170,7 @@
             // 
             // txtDescription
             // 
-            txtDescription.Location = new Point(23, 156);
+            txtDescription.Location = new Point(52, 176);
             txtDescription.Multiline = true;
             txtDescription.Name = "txtDescription";
             txtDescription.Size = new Size(149, 34);
@@ -166,7 +180,7 @@
             // lblDescription
             // 
             lblDescription.AutoSize = true;
-            lblDescription.Location = new Point(23, 119);
+            lblDescription.Location = new Point(52, 144);
             lblDescription.Name = "lblDescription";
             lblDescription.Size = new Size(85, 20);
             lblDescription.TabIndex = 17;
@@ -176,7 +190,7 @@
             // 
             cmbCategory.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbCategory.FormattingEnabled = true;
-            cmbCategory.Location = new Point(470, 66);
+            cmbCategory.Location = new Point(496, 99);
             cmbCategory.Name = "cmbCategory";
             cmbCategory.Size = new Size(151, 28);
             cmbCategory.TabIndex = 16;
@@ -184,7 +198,7 @@
             // lblCategory
             // 
             lblCategory.AutoSize = true;
-            lblCategory.Location = new Point(470, 33);
+            lblCategory.Location = new Point(496, 66);
             lblCategory.Name = "lblCategory";
             lblCategory.Size = new Size(69, 20);
             lblCategory.TabIndex = 15;
@@ -192,7 +206,7 @@
             // 
             // dtpDate
             // 
-            dtpDate.Location = new Point(23, 66);
+            dtpDate.Location = new Point(49, 99);
             dtpDate.Name = "dtpDate";
             dtpDate.Size = new Size(250, 27);
             dtpDate.TabIndex = 14;
@@ -200,7 +214,7 @@
             // lblDate
             // 
             lblDate.AutoSize = true;
-            lblDate.Location = new Point(23, 33);
+            lblDate.Location = new Point(49, 66);
             lblDate.Name = "lblDate";
             lblDate.Size = new Size(41, 20);
             lblDate.TabIndex = 13;
@@ -208,6 +222,9 @@
             // 
             // tabScan
             // 
+            tabScan.BackColor = Color.FromArgb(247, 246, 242);
+            tabScan.Controls.Add(btnSaveScannedExpense);
+            tabScan.Controls.Add(lblScanHeading);
             tabScan.Controls.Add(lblScanStatus);
             tabScan.Controls.Add(btnClearScan);
             tabScan.Controls.Add(btnExtractText);
@@ -224,63 +241,53 @@
             tabScan.Size = new Size(792, 414);
             tabScan.TabIndex = 1;
             tabScan.Text = "Scan Receipt";
-            tabScan.UseVisualStyleBackColor = true;
             // 
-            // lblScanInstructions
+            // btnSaveScannedExpense
             // 
-            lblScanInstructions.AutoSize = true;
-            lblScanInstructions.Location = new Point(30, 33);
-            lblScanInstructions.Name = "lblScanInstructions";
-            lblScanInstructions.Size = new Size(435, 20);
-            lblScanInstructions.TabIndex = 0;
-            lblScanInstructions.Text = "Upload a receipt and automatically extract expense information.";
+            btnSaveScannedExpense.Location = new Point(670, 367);
+            btnSaveScannedExpense.Name = "btnSaveScannedExpense";
+            btnSaveScannedExpense.Size = new Size(94, 29);
+            btnSaveScannedExpense.TabIndex = 11;
+            btnSaveScannedExpense.Text = "Save";
+            btnSaveScannedExpense.UseVisualStyleBackColor = true;
+            btnSaveScannedExpense.Click += btnSaveScannedExpense_Click;
             // 
-            // lblUploadTitle
+            // lblScanHeading
             // 
-            lblUploadTitle.AutoSize = true;
-            lblUploadTitle.Location = new Point(39, 83);
-            lblUploadTitle.Name = "lblUploadTitle";
-            lblUploadTitle.Size = new Size(112, 20);
-            lblUploadTitle.TabIndex = 1;
-            lblUploadTitle.Text = "Upload Receipt";
+            lblScanHeading.AutoSize = true;
+            lblScanHeading.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblScanHeading.Location = new Point(18, 13);
+            lblScanHeading.Name = "lblScanHeading";
+            lblScanHeading.Size = new Size(156, 38);
+            lblScanHeading.TabIndex = 10;
+            lblScanHeading.Text = "Scan recipt";
             // 
-            // btnUploadReceipt
+            // lblScanStatus
             // 
-            btnUploadReceipt.Location = new Point(199, 79);
-            btnUploadReceipt.Name = "btnUploadReceipt";
-            btnUploadReceipt.Size = new Size(94, 29);
-            btnUploadReceipt.TabIndex = 2;
-            btnUploadReceipt.Text = "Browse";
-            btnUploadReceipt.UseVisualStyleBackColor = true;
+            lblScanStatus.AutoSize = true;
+            lblScanStatus.Location = new Point(31, 376);
+            lblScanStatus.Name = "lblScanStatus";
+            lblScanStatus.Size = new Size(147, 20);
+            lblScanStatus.TabIndex = 9;
+            lblScanStatus.Text = "No receipt uploaded";
             // 
-            // lblPreviewTitle
+            // btnClearScan
             // 
-            lblPreviewTitle.AutoSize = true;
-            lblPreviewTitle.Location = new Point(49, 129);
-            lblPreviewTitle.Name = "lblPreviewTitle";
-            lblPreviewTitle.Size = new Size(129, 20);
-            lblPreviewTitle.TabIndex = 3;
-            lblPreviewTitle.Text = "2. Receipt Preview";
+            btnClearScan.Location = new Point(559, 367);
+            btnClearScan.Name = "btnClearScan";
+            btnClearScan.Size = new Size(94, 29);
+            btnClearScan.TabIndex = 8;
+            btnClearScan.Text = "Clear";
+            btnClearScan.UseVisualStyleBackColor = true;
             // 
-            // picReceipt
+            // btnExtractText
             // 
-            picReceipt.BackColor = Color.White;
-            picReceipt.BorderStyle = BorderStyle.FixedSingle;
-            picReceipt.Location = new Point(65, 178);
-            picReceipt.Name = "picReceipt";
-            picReceipt.Size = new Size(209, 157);
-            picReceipt.SizeMode = PictureBoxSizeMode.Zoom;
-            picReceipt.TabIndex = 4;
-            picReceipt.TabStop = false;
-            // 
-            // lblExtractedTitle
-            // 
-            lblExtractedTitle.AutoSize = true;
-            lblExtractedTitle.Location = new Point(542, 83);
-            lblExtractedTitle.Name = "lblExtractedTitle";
-            lblExtractedTitle.Size = new Size(116, 20);
-            lblExtractedTitle.TabIndex = 5;
-            lblExtractedTitle.Text = "3. Detected Text";
+            btnExtractText.Location = new Point(452, 367);
+            btnExtractText.Name = "btnExtractText";
+            btnExtractText.Size = new Size(94, 29);
+            btnExtractText.TabIndex = 7;
+            btnExtractText.Text = "Detect Text";
+            btnExtractText.UseVisualStyleBackColor = true;
             // 
             // txtExtractedText
             // 
@@ -292,37 +299,69 @@
             txtExtractedText.Size = new Size(201, 170);
             txtExtractedText.TabIndex = 6;
             // 
-            // btnExtractText
+            // lblExtractedTitle
             // 
-            btnExtractText.Location = new Point(491, 367);
-            btnExtractText.Name = "btnExtractText";
-            btnExtractText.Size = new Size(94, 29);
-            btnExtractText.TabIndex = 7;
-            btnExtractText.Text = "Detect Text";
-            btnExtractText.UseVisualStyleBackColor = true;
+            lblExtractedTitle.AutoSize = true;
+            lblExtractedTitle.Font = new Font("Segoe UI", 12F);
+            lblExtractedTitle.Location = new Point(542, 77);
+            lblExtractedTitle.Name = "lblExtractedTitle";
+            lblExtractedTitle.Size = new Size(150, 28);
+            lblExtractedTitle.TabIndex = 5;
+            lblExtractedTitle.Text = "3. Detected Text";
             // 
-            // btnClearScan
+            // picReceipt
             // 
-            btnClearScan.Location = new Point(635, 367);
-            btnClearScan.Name = "btnClearScan";
-            btnClearScan.Size = new Size(94, 29);
-            btnClearScan.TabIndex = 8;
-            btnClearScan.Text = "Clear";
-            btnClearScan.UseVisualStyleBackColor = true;
+            picReceipt.BackColor = Color.White;
+            picReceipt.BorderStyle = BorderStyle.FixedSingle;
+            picReceipt.Location = new Point(73, 171);
+            picReceipt.Name = "picReceipt";
+            picReceipt.Size = new Size(209, 157);
+            picReceipt.SizeMode = PictureBoxSizeMode.Zoom;
+            picReceipt.TabIndex = 4;
+            picReceipt.TabStop = false;
             // 
-            // lblScanStatus
+            // lblPreviewTitle
             // 
-            lblScanStatus.AutoSize = true;
-            lblScanStatus.Location = new Point(31, 376);
-            lblScanStatus.Name = "lblScanStatus";
-            lblScanStatus.Size = new Size(147, 20);
-            lblScanStatus.TabIndex = 9;
-            lblScanStatus.Text = "No receipt uploaded";
+            lblPreviewTitle.AutoSize = true;
+            lblPreviewTitle.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblPreviewTitle.Location = new Point(49, 140);
+            lblPreviewTitle.Name = "lblPreviewTitle";
+            lblPreviewTitle.Size = new Size(168, 28);
+            lblPreviewTitle.TabIndex = 3;
+            lblPreviewTitle.Text = "2. Receipt Preview";
+            // 
+            // btnUploadReceipt
+            // 
+            btnUploadReceipt.Location = new Point(199, 90);
+            btnUploadReceipt.Name = "btnUploadReceipt";
+            btnUploadReceipt.Size = new Size(94, 29);
+            btnUploadReceipt.TabIndex = 2;
+            btnUploadReceipt.Text = "Browse";
+            btnUploadReceipt.UseVisualStyleBackColor = true;
+            // 
+            // lblUploadTitle
+            // 
+            lblUploadTitle.AutoSize = true;
+            lblUploadTitle.Location = new Point(39, 94);
+            lblUploadTitle.Name = "lblUploadTitle";
+            lblUploadTitle.Size = new Size(112, 20);
+            lblUploadTitle.TabIndex = 1;
+            lblUploadTitle.Text = "Upload Receipt";
+            // 
+            // lblScanInstructions
+            // 
+            lblScanInstructions.AutoSize = true;
+            lblScanInstructions.Location = new Point(18, 51);
+            lblScanInstructions.Name = "lblScanInstructions";
+            lblScanInstructions.Size = new Size(435, 20);
+            lblScanInstructions.TabIndex = 0;
+            lblScanInstructions.Text = "Upload a receipt and automatically extract expense information.";
             // 
             // AddExpenseForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.FromArgb(247, 246, 242);
             ClientSize = new Size(800, 450);
             Controls.Add(tabExpense);
             FormBorderStyle = FormBorderStyle.FixedDialog;
@@ -367,5 +406,8 @@
         private TextBox txtExtractedText;
         private Label lblExtractedTitle;
         private PictureBox picReceipt;
+        private Label lblManualHeading;
+        private Label lblScanHeading;
+        private Button btnSaveScannedExpense;
     }
 }
