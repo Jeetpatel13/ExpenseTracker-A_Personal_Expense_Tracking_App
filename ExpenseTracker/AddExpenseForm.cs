@@ -36,19 +36,11 @@ namespace ExpenseTracker
         private void SetupForm()
         {
             // Add expense categories
-            cmbCategory.Items.AddRange(new string[]
-            {
-                "Food",
-                "Groceries",
-                "Transportation",
-                "Shopping",
-                "Entertainment",
-                "Bills",
-                "Health",
-                "Other"
-            });
+            cmbCategory.Items.AddRange(ExpenseManager.Categories);
 
             cmbCategory.SelectedIndex = -1;
+
+            
 
             // Connect button events
             btnBrowse.Click += btnBrowse_Click;
@@ -165,7 +157,11 @@ namespace ExpenseTracker
                 {
                     try
                     {
-                        scanReceiptPath = dialog.FileName;
+                        // Save receipt inside the Receipts folder
+                        string savedReceipt = expenseManager.CopyReceipt(dialog.FileName);
+
+                        // Get the saved receipt location
+                        scanReceiptPath = expenseManager.GetReceiptPath(savedReceipt);
 
                         // Display receipt image
                         using (Image image = Image.FromFile(scanReceiptPath))
@@ -177,7 +173,7 @@ namespace ExpenseTracker
                         txtExtractedText.Clear();
 
                         lblScanStatus.Text =
-                            "Receipt uploaded successfully.";
+                            "Receipt uploaded and saved successfully.";
                     }
                     catch (Exception ex)
                     {
