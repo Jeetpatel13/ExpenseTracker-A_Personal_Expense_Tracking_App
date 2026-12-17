@@ -191,7 +191,7 @@ namespace ExpenseTracker
                     int x = (int)(original.Width * 0.25);
                     int y = (int)(original.Height * 0.58);
                     int width = (int)(original.Width * 0.70);
-                    int height = (int)(original.Height * 0.10);
+                    int height = (int)(original.Height * 0.35);
 
                     Rectangle area = new Rectangle(x, y, width, height);
 
