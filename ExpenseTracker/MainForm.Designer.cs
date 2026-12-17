@@ -77,7 +77,7 @@ namespace ExpenseTracker
             lblTotal.ForeColor = Color.FromArgb(30, 64, 175);
             lblTotal.Location = new Point(30, 110);
             lblTotal.Name = "lblTotal";
-            lblTotal.Size = new Size(450, 65);
+            lblTotal.Size = new Size(497, 65);
             lblTotal.TabIndex = 2;
             lblTotal.Text = "Total Expenses: $0.00";
             lblTotal.TextAlign = ContentAlignment.MiddleCenter;
@@ -87,9 +87,9 @@ namespace ExpenseTracker
             lblCount.BackColor = Color.FromArgb(220, 252, 231);
             lblCount.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
             lblCount.ForeColor = Color.FromArgb(22, 101, 52);
-            lblCount.Location = new Point(500, 110);
+            lblCount.Location = new Point(515, 110);
             lblCount.Name = "lblCount";
-            lblCount.Size = new Size(470, 65);
+            lblCount.Size = new Size(473, 65);
             lblCount.TabIndex = 3;
             lblCount.Text = "Total Transactions: 0";
             lblCount.TextAlign = ContentAlignment.MiddleCenter;

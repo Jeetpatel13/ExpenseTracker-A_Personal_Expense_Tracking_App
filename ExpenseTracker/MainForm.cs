@@ -9,6 +9,8 @@ namespace ExpenseTracker
     {
         private readonly ExpenseManager manager = new ExpenseManager();
 
+
+
         public MainForm()
         {
             InitializeComponent();
@@ -93,9 +95,8 @@ namespace ExpenseTracker
 
                 total += expense.Amount;
             }
-
-            lblTotal.Text = "Total Expenses: " +
-                total.ToString("C2");
+            lblTotal.Text = "Total Expenses:" +
+                manager.TotalAll().ToString("C2");
 
             lblCount.Text = "Total Transactions: " +
                 expenses.Count;
